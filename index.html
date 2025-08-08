@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Magic - Multiplication Fun!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1 class="title">🌟 Math Magic 🌟</h1>
+            <div class="parent-controls">
+                <label for="difficulty">Difficulty:</label>
+                <select id="difficulty" class="difficulty-selector">
+                    <option value="easy">Easy (1-5)</option>
+                    <option value="medium">Medium (1-8)</option>
+                    <option value="hard">Hard (1-12)</option>
+                </select>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Home Screen -->
+            <div id="home-screen" class="screen active">
+                <div class="menu-buttons">
+                    <button id="chart-btn" class="menu-btn chart-btn">
+                        📊 View Chart
+                    </button>
+                    <button id="challenge-btn" class="menu-btn challenge-btn">
+                        🎯 Flash Cards
+                    </button>
+                    <button id="game-btn" class="menu-btn game-btn" disabled>
+                        🐦 Flappy Bird
+                        <span class="plays-left">0 plays left</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chart Screen -->
+            <div id="chart-screen" class="screen">
+                <div class="chart-header">
+                    <button id="back-from-chart" class="back-btn">← Back</button>
+                    <h2>Multiplication Chart</h2>
+                </div>
+                <div id="multiplication-chart" class="chart-container"></div>
+            </div>
+
+            <!-- Flash Cards Screen -->
+            <div id="flashcard-screen" class="screen">
+                <div class="flashcard-header">
+                    <button id="back-from-flashcard" class="back-btn">← Back</button>
+                    <h2>Flash Cards Challenge</h2>
+                    <div class="progress">
+                        <span id="current-card">1</span> / <span id="total-cards">10</span>
+                    </div>
+                </div>
+                <div class="flashcard-container">
+                    <div id="flashcard" class="flashcard">
+                        <div class="question" id="question">5 × 7 = ?</div>
+                        <div class="answer-input">
+                            <input type="number" id="answer" placeholder="Your answer">
+                            <button id="submit-answer">Submit</button>
+                        </div>
+                        <div id="feedback" class="feedback"></div>
+                    </div>
+                </div>
+                <div id="challenge-complete" class="challenge-complete hidden">
+                    <h3>🎉 Great Job! 🎉</h3>
+                    <p>You've earned 3 Flappy Bird games!</p>
+                    <button id="play-reward-game">Play Flappy Bird</button>
+                </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="game-screen" class="screen">
+                <div class="game-header">
+                    <button id="back-from-game" class="back-btn">← Back</button>
+                    <h2>Flappy Bird Math</h2>
+                    <div class="game-info">
+                        <span id="game-score">Score: 0</span>
+                        <span id="games-remaining">Games left: 3</span>
+                    </div>
+                </div>
+                <canvas id="game-canvas" width="800" height="400"></canvas>
+                <div class="game-controls">
+                    <button id="start-game">Start Game</button>
+                    <p>Press SPACE or click to flap!</p>
+                </div>
+                <div id="game-over" class="game-over hidden">
+                    <h3>Game Over!</h3>
+                    <p>Score: <span id="final-score">0</span></p>
+                    <button id="play-again">Play Again</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
